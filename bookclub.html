@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Gilded Page Book Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Roboto:wght@300;400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --orange: #ce4419;
+  --orange-hover: #b03a14;
+  --beige: #f5e8df;
+  --light-beige: #fdf8f5;
+  --taupe: #f9f4f2;
+  --charcoal: #333;
+  --mid: #666;
+  --light-border: #e8ddd6;
+}
+body { font-family: 'Roboto', sans-serif; color: var(--charcoal); background: #fff; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 68px;
+}
+.nav-logo { font-family: 'Merriweather', serif; font-size: 1.25rem; font-weight: 700; color: var(--charcoal); text-decoration: none; }
+.nav-logo em { color: var(--orange); font-style: normal; }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+.nav-links a { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.5px; color: var(--charcoal); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--orange); }
+.nav-cta {
+  background: var(--orange); color: #fff !important;
+  padding: 0.55rem 1.25rem; border-radius: 30px;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--orange-hover) !important; color: #fff !important; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--beige) 0%, #f0ddd0 100%);
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+}
+.hero-eyebrow {
+  font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--orange);
+  margin-bottom: 1rem;
+}
+.hero h1 {
+  font-family: 'Merriweather', serif; font-weight: 300;
+  font-size: 3rem; line-height: 1.3; color: var(--charcoal);
+  max-width: 640px; margin: 0 auto 1.25rem;
+}
+.hero h1 strong { font-weight: 700; }
+.hero p {
+  font-size: 1.05rem; color: var(--mid); max-width: 500px;
+  margin: 0 auto 2.5rem; line-height: 1.8;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--orange); color: #fff;
+  padding: 0.85rem 2rem; border-radius: 30px;
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9rem;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--orange-hover); transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--charcoal);
+  padding: 0.85rem 2rem; border-radius: 30px;
+  font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9rem;
+  text-decoration: none; border: 2px solid #ccc; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+/* STATS BAR */
+.stats-bar {
+  background: var(--charcoal); color: #fff;
+  display: flex; justify-content: center; gap: 4rem;
+  padding: 1.75rem 2rem; flex-wrap: wrap;
+}
+.stat { text-align: center; }
+.stat-num { font-family: 'Merriweather', serif; font-size: 1.8rem; font-weight: 700; color: var(--orange); }
+.stat-label { font-size: 0.78rem; color: #aaa; font-family: 'Montserrat', sans-serif; letter-spacing: 1px; text-transform: uppercase; margin-top: 0.2rem; }
+
+/* SECTIONS */
+section { padding: 4.5rem 2rem; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-eyebrow {
+  font-family: 'Montserrat', sans-serif; font-size: 0.72rem;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--orange); margin-bottom: 0.75rem;
+}
+.section-header h2 {
+  font-family: 'Merriweather', serif; font-weight: 300; font-size: 2rem;
+  color: var(--charcoal); line-height: 1.4;
+}
+.section-header h2 strong { font-weight: 700; }
+.section-header p { color: var(--mid); margin-top: 0.75rem; font-size: 0.95rem; line-height: 1.7; }
+
+/* CLUBS GRID */
+.clubs-bg { background: var(--light-beige); }
+.clubs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.club-card {
+  background: #fff; border-radius: 12px;
+  border: 1px solid var(--light-border);
+  padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;
+  transition: box-shadow 0.2s, transform 0.2s; cursor: pointer;
+}
+.club-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.1); transform: translateY(-3px); }
+.club-card-top { display: flex; align-items: center; gap: 1rem; }
+.club-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; flex-shrink: 0;
+}
+.club-card-info h3 { font-family: 'Merriweather', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem; }
+.club-meta { font-size: 0.78rem; color: var(--mid); display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.club-meta span { display: flex; align-items: center; gap: 0.25rem; }
+.club-desc { font-size: 0.875rem; color: var(--mid); line-height: 1.6; flex: 1; }
+.club-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--light-border); }
+.club-members { font-size: 0.78rem; color: var(--mid); font-family: 'Montserrat', sans-serif; }
+.btn-join {
+  background: var(--orange); color: #fff;
+  padding: 0.45rem 1.2rem; border-radius: 30px;
+  font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600;
+  border: none; cursor: pointer; transition: background 0.2s;
+}
+.btn-join:hover { background: var(--orange-hover); }
+
+/* CURRENT READ */
+.current-read { background: #fff; }
+.read-layout { display: grid; grid-template-columns: 200px 1fr; gap: 3rem; align-items: start; max-width: 800px; margin: 0 auto; }
+.book-cover {
+  aspect-ratio: 2/3; border-radius: 6px 10px 10px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: #fff; padding: 1.5rem; text-align: center;
+  box-shadow: -3px 3px 16px rgba(0,0,0,0.25), inset -2px 0 6px rgba(0,0,0,0.15);
+  background: linear-gradient(160deg, #8b2635, #5c1a25);
+}
+.book-cover .bc-icon { font-size: 2rem; margin-bottom: 0.75rem; opacity: 0.8; }
+.book-cover .bc-title { font-family: 'Merriweather', serif; font-size: 0.95rem; font-weight: 700; line-height: 1.4; margin-bottom: 0.4rem; }
+.book-cover .bc-author { font-size: 0.75rem; opacity: 0.75; font-style: italic; }
+.book-info h3 { font-family: 'Merriweather', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 0.25rem; }
+.book-info .bi-author { color: var(--orange); font-style: italic; margin-bottom: 1rem; }
+.book-info p { font-size: 0.9rem; line-height: 1.75; color: var(--mid); margin-bottom: 1rem; }
+.meeting-info {
+  background: var(--beige); border-left: 3px solid var(--orange);
+  padding: 0.85rem 1.1rem; border-radius: 0 6px 6px 0;
+  font-size: 0.85rem; color: var(--charcoal); margin-bottom: 1.25rem;
+}
+.meeting-info strong { font-family: 'Montserrat', sans-serif; }
+
+/* DISCUSSION */
+.discussion-bg { background: var(--taupe); }
+.questions { display: flex; flex-direction: column; gap: 0.75rem; max-width: 760px; margin: 0 auto; }
+.q {
+  background: #fff; border-radius: 8px; padding: 1.1rem 1.4rem;
+  border: 1px solid var(--light-border);
+  font-size: 0.9rem; line-height: 1.65; color: var(--mid); cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  display: flex; gap: 1rem; align-items: flex-start;
+}
+.q:hover { border-color: var(--orange); box-shadow: 0 2px 12px rgba(206,68,25,0.1); }
+.q.active { border-color: var(--orange); background: #fff8f5; }
+.q-num { font-family: 'Montserrat', sans-serif; font-size: 0.75rem; font-weight: 700; color: var(--orange); min-width: 24px; padding-top: 2px; }
+
+/* MEMBERS */
+.members-bg { background: #fff; }
+.members-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; }
+.member {
+  text-align: center; padding: 1.5rem 1rem;
+  background: var(--light-beige); border-radius: 12px;
+  border: 1px solid var(--light-border); transition: box-shadow 0.2s;
+}
+.member:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.m-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  margin: 0 auto 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Merriweather', serif; font-size: 1.5rem; font-weight: 700; color: #fff;
+}
+.m-name { font-family: 'Merriweather', serif; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
+.m-role { font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); }
+.m-count { font-size: 0.75rem; color: #aaa; margin-top: 0.3rem; }
+
+/* JOIN */
+.join-bg { background: var(--beige); }
+.join-box { max-width: 560px; margin: 0 auto; text-align: center; }
+.join-box p { font-size: 0.95rem; color: var(--mid); line-height: 1.75; margin-bottom: 2rem; }
+.join-form { display: flex; flex-direction: column; gap: 0.85rem; }
+.join-form input {
+  padding: 0.9rem 1.2rem; border-radius: 8px;
+  border: 1px solid var(--light-border); background: #fff;
+  font-family: 'Roboto', sans-serif; font-size: 0.95rem; color: var(--charcoal);
+  outline: none; transition: border-color 0.2s;
+}
+.join-form input:focus { border-color: var(--orange); }
+.join-form input::placeholder { color: #bbb; }
+
+/* FOOTER */
+footer { background: var(--charcoal); color: #aaa; text-align: center; padding: 2.5rem 2rem; font-size: 0.82rem; }
+footer .f-logo { font-family: 'Merriweather', serif; font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem; }
+footer .f-logo em { color: var(--orange); font-style: normal; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--charcoal); color: #fff;
+  padding: 0.9rem 1.4rem; border-radius: 8px;
+  font-family: 'Roboto', sans-serif; font-size: 0.875rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  border-left: 4px solid var(--orange);
+  transform: translateY(80px); opacity: 0; transition: all 0.3s; z-index: 999;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 680px) {
+  .hero h1 { font-size: 2rem; }
+  .read-layout { grid-template-columns: 1fr; }
+  .book-cover { max-width: 180px; }
+  nav ul { display: none; }
+  .stats-bar { gap: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">The <em>Gilded</em> Page</a>
+  <ul class="nav-links">
+    <li><a href="#clubs">Find a Club</a></li>
+    <li><a href="#reading">Current Read</a></li>
+    <li><a href="#members">Members</a></li>
+    <li><a href="#discussion">Discussion</a></li>
+    <li><a href="#join" class="nav-cta">Join Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">San Francisco &bull; Est. 2019</div>
+  <h1>Find your next favorite book — and your <strong>people</strong>.</h1>
+  <p>The Gilded Page is a curated book club for curious minds. We meet monthly, discuss everything, and drink entirely too much wine.</p>
+  <div class="hero-btns">
+    <a href="#join" class="btn-primary">Join the Club</a>
+    <a href="#clubs" class="btn-secondary">Browse Clubs</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">12</div><div class="stat-label">Members</div></div>
+  <div class="stat"><div class="stat-num">34</div><div class="stat-label">Books Read</div></div>
+  <div class="stat"><div class="stat-num">7</div><div class="stat-label">Years Running</div></div>
+  <div class="stat"><div class="stat-num">200+</div><div class="stat-label">Bottles of Wine</div></div>
+</div>
+
+<!-- CLUBS -->
+<section class="clubs-bg" id="clubs">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Reading Groups</div>
+      <h2>Find a <strong>Club That Fits You</strong></h2>
+      <p>We run multiple reading groups with different focuses. Something for everyone.</p>
+    </div>
+    <div class="clubs-grid">
+      <div class="club-card" onclick="showToast('Request sent to The Gilded Page!')">
+        <div class="club-card-top">
+          <div class="club-avatar" style="background:#fde8dc;">&#128218;</div>
+          <div class="club-card-info">
+            <h3>The Gilded Page — Main</h3>
+            <div class="club-meta">
+              <span>&#128205; Mission District, SF</span>
+              <span>&#128197; Monthly</span>
+            </div>
+          </div>
+        </div>
+        <p class="club-desc">Our flagship club. Literary fiction, classics, and the occasional surprise pick. Meets the 4th Saturday of the month at Verve Coffee.</p>
+        <div class="club-footer">
+          <span class="club-members">&#128100; 12 members</span>
+          <button class="btn-join">Request to Join</button>
+        </div>
+      </div>
+      <div class="club-card" onclick="showToast('Request sent to Sci-Fi & Speculative!')">
+        <div class="club-card-top">
+          <div class="club-avatar" style="background:#e0e8f5;">&#128640;</div>
+          <div class="club-card-info">
+            <h3>Sci-Fi &amp; Speculative</h3>
+            <div class="club-meta">
+              <span>&#128205; SoMa, SF</span>
+              <span>&#128197; Bi-monthly</span>
+            </div>
+          </div>
+        </div>
+        <p class="club-desc">From Ursula K. Le Guin to N.K. Jemisin. Science fiction and speculative literature that challenges how we see the world.</p>
+        <div class="club-footer">
+          <span class="club-members">&#128100; 8 members</span>
+          <button class="btn-join">Request to Join</button>
+        </div>
+      </div>
+      <div class="club-card" onclick="showToast('Request sent to Nonfiction Nerds!')">
+        <div class="club-card-top">
+          <div class="club-avatar" style="background:#e8f5e0;">&#128196;</div>
+          <div class="club-card-info">
+            <h3>Nonfiction Nerds</h3>
+            <div class="club-meta">
+              <span>&#127979; Online (Zoom)</span>
+              <span>&#128197; Monthly</span>
+            </div>
+          </div>
+        </div>
+        <p class="club-desc">History, science, memoir, and journalism. We read books that teach us something real about the world we live in.</p>
+        <div class="club-footer">
+          <span class="club-members">&#128100; 15 members</span>
+          <button class="btn-join">Request to Join</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT READ -->
+<section class="current-read" id="reading">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">March 2026</div>
+      <h2>This Month's <strong>Selection</strong></h2>
+    </div>
+    <div class="read-layout">
+      <div class="book-cover">
+        <div class="bc-icon">&#9770;</div>
+        <div class="bc-title">The Midnight Library</div>
+        <div class="bc-author">Matt Haig</div>
+      </div>
+      <div class="book-info">
+        <h3>The Midnight Library</h3>
+        <div class="bi-author">by Matt Haig</div>
+        <p>Between life and death there is a library, and within that library, the shelves go on forever. Every book provides a chance to try another life you could have lived. To see how things would be if you had made other choices.</p>
+        <p>A dazzling novel about all the choices that go into a life well lived — and a love letter to the power of literature itself.</p>
+        <div class="meeting-info">
+          <strong>Next Meeting:</strong> March 22, 2026 &bull; 7:00 PM &bull; Verve Coffee Roasters, Mission District
+        </div>
+        <a href="#discussion" class="btn-primary" style="font-size:0.85rem; padding:0.7rem 1.5rem;">View Discussion Questions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCUSSION -->
+<section class="discussion-bg" id="discussion">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">March Discussion</div>
+      <h2>Discussion <strong>Questions</strong></h2>
+      <p>For <em>The Midnight Library</em>. Click a question to highlight it.</p>
+    </div>
+    <div class="questions">
+      <div class="q" onclick="toggleQ(this)"><span class="q-num">01</span>The book suggests regret is natural, but Nora's has become paralyzing. How do you distinguish healthy reflection from harmful regret in your own life?</div>
+      <div class="q" onclick="toggleQ(this)"><span class="q-num">02</span>Each alternate life is shaped by a single different choice. Do you believe individual decisions truly fork our lives so dramatically, or is character destiny?</div>
+      <div class="q" onclick="toggleQ(this)"><span class="q-num">03</span>Mrs. Elm serves as both librarian and guide. What does her character represent — a part of Nora's psyche, or something more?</div>
+      <div class="q" onclick="toggleQ(this)"><span class="q-num">04</span>Nora discovers that even her "dream" lives feel incomplete. What does this reveal about the nature of desire and fulfillment?</div>
+      <div class="q" onclick="toggleQ(this)"><span class="q-num">05</span>The novel is often described as life-affirming. Did it feel that way to you, or was its optimism hard to accept?</div>
+      <div class="q" onclick="toggleQ(this)"><span class="q-num">06</span>Haig weaves in real-world philosophy — Thoreau, stoicism. Did these references enhance the story or feel inserted?</div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERS -->
+<section class="members-bg" id="members">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Community</div>
+      <h2>Meet the <strong>Members</strong></h2>
+    </div>
+    <div class="members-grid">
+      <div class="member">
+        <div class="m-avatar" style="background:linear-gradient(135deg,#ce4419,#8b2a10);">S</div>
+        <div class="m-name">Sarah Chen</div>
+        <div class="m-role">Founder</div>
+        <div class="m-count">87 books</div>
+      </div>
+      <div class="member">
+        <div class="m-avatar" style="background:linear-gradient(135deg,#2e4a8e,#1a2d5c);">M</div>
+        <div class="m-name">Marcus Webb</div>
+        <div class="m-role">Co-organizer</div>
+        <div class="m-count">64 books</div>
+      </div>
+      <div class="member">
+        <div class="m-avatar" style="background:linear-gradient(135deg,#3d7a3d,#1a3a1a);">P</div>
+        <div class="m-name">Priya Nair</div>
+        <div class="m-role">Member</div>
+        <div class="m-count">52 books</div>
+      </div>
+      <div class="member">
+        <div class="m-avatar" style="background:linear-gradient(135deg,#6b7c6a,#4a5a49);">J</div>
+        <div class="m-name">James Okafor</div>
+        <div class="m-role">Member</div>
+        <div class="m-count">41 books</div>
+      </div>
+      <div class="member">
+        <div class="m-avatar" style="background:linear-gradient(135deg,#c9a84c,#9a7a30);">L</div>
+        <div class="m-name">Leila Moradi</div>
+        <div class="m-role">Member</div>
+        <div class="m-count">78 books</div>
+      </div>
+      <div class="member">
+        <div class="m-avatar" style="background:linear-gradient(135deg,#9b4a7c,#5c1a45);">D</div>
+        <div class="m-name">David Park</div>
+        <div class="m-role">New Member</div>
+        <div class="m-count">8 books</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section class="join-bg" id="join">
+  <div class="section-inner">
+    <div class="join-box">
+      <div class="section-eyebrow" style="text-align:center; margin-bottom:0.75rem;">Become a Member</div>
+      <h2 style="font-family:'Merriweather',serif; font-weight:300; font-size:2rem; text-align:center; margin-bottom:1rem;">Ready to <strong>find your people?</strong></h2>
+      <p>We meet the fourth Saturday of every month in San Francisco. All we ask is that you come ready to talk.</p>
+      <div class="join-form">
+        <input type="text" id="join-name" placeholder="Your full name">
+        <input type="email" id="join-email" placeholder="Email address">
+        <button class="btn-primary" onclick="handleJoin()" style="width:100%; padding:1rem; font-size:1rem; border-radius:8px;">Request to Join</button>
+      </div>
+      <p style="text-align:center; font-size:0.78rem; color:#bbb; margin-top:1rem;">We review new members monthly and will be in touch within a week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-logo">The <em>Gilded</em> Page</div>
+  <p>San Francisco, CA &bull; Founded 2019 &bull; 12 members &bull; 34 books discussed</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+function toggleQ(el) {
+  const wasActive = el.classList.contains('active');
+  document.querySelectorAll('.q').forEach(q => q.classList.remove('active'));
+  if (!wasActive) el.classList.add('active');
+}
+function handleJoin() {
+  const name = document.getElementById('join-name').value.trim();
+  const email = document.getElementById('join-email').value.trim();
+  if (!name || !email) { showToast('Please fill in your name and email.'); return; }
+  showToast(`Thanks, ${name.split(' ')[0]}! We'll be in touch soon.`);
+  document.getElementById('join-name').value = '';
+  document.getElementById('join-email').value = '';
+}
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
